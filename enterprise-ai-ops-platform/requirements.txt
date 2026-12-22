@@ -12,3 +12,14 @@ pymongo==4.10.1
 httpx==0.28.1
 pytest==8.3.4
 pytest-cov==6.0.0
+
+celery==5.4.0
+requests==2.32.3
+pymupdf==1.25.1
+pytesseract==0.3.13
+Pillow==11.0.0
+python-docx==1.1.2
+pandas==2.2.3
+openpyxl==3.1.5
+beautifulsoup4==4.12.3
+kombu==5.4.2
