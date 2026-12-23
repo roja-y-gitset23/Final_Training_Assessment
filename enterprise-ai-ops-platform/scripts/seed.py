@@ -1,7 +1,7 @@
 import asyncio
 import os
 
-from sqlalchemy import select
+from sqlalchemy import select, text
 from sqlalchemy.ext.asyncio import async_sessionmaker, create_async_engine
 
 from app.core.security import hash_key, hash_password
@@ -24,6 +24,8 @@ async def main():
                     password_hash=hash_password("Passw0rd!"),
                 )
             )
+        await s.flush()
+        await s.execute(text("UPDATE users SET role = 'admin' WHERE email LIKE 'admin@%'"))
     await engine.dispose()
     print("Seeded")
 
