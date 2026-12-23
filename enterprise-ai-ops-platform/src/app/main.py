@@ -4,9 +4,10 @@ from pymongo import AsyncMongoClient
 from redis.asyncio import Redis
 from sqlalchemy import text
 
-from app.api import auth, connectors, documents, records
+from app.api import auth, connectors, documents, rag, records
 from app.core.config import settings
 from app.db.session import engine
+
 
 app = FastAPI(title="Enterprise AI Ops Platform")
 
@@ -14,6 +15,7 @@ app.include_router(auth.router)
 app.include_router(records.router)
 app.include_router(connectors.router)
 app.include_router(documents.router)
+app.include_router(rag.router)
 
 
 async def check_db():
