@@ -1,0 +1,20 @@
+{"question": "How fast is the first response for Gold customers?", "reference": "Within 1 hour."}
+{"question": "How fast is the first response for Silver customers?", "reference": "Within 4 hours."}
+{"question": "What are the support hours?", "reference": "9 AM to 6 PM, Monday to Friday."}
+{"question": "Who gets weekend support?", "reference": "Gold customers."}
+{"question": "When is a ticket escalated?", "reference": "After 24 hours unresolved, to a team lead."}
+{"question": "What is the refund window?", "reference": "14 days from purchase."}
+{"question": "Who must approve a refund?", "reference": "A manager."}
+{"question": "What does the Silver plan cost per month?", "reference": "99 USD."}
+{"question": "How many users does the Gold plan include?", "reference": "100 users."}
+{"question": "How much storage does Bronze have?", "reference": "10 GB."}
+{"question": "What is the minimum password length?", "reference": "12 characters."}
+{"question": "When do access tokens expire?", "reference": "After 30 minutes."}
+{"question": "How long are backups kept?", "reference": "35 days."}
+{"question": "How often do backups run?", "reference": "Every night."}
+{"question": "How is data encrypted at rest?", "reference": "With AES-256."}
+{"question": "How soon must incidents be reported?", "reference": "Within 72 hours."}
+{"question": "How long does onboarding take?", "reference": "10 business days."}
+{"question": "When is the kickoff call?", "reference": "On day 1."}
+{"question": "Which files are accepted for migration?", "reference": "CSV and Excel files."}
+{"question": "How long is each training session?", "reference": "90 minutes."}
