@@ -1,0 +1,4 @@
+plan,monthly_price_usd,users_included,storage_gb
+Bronze,49,5,10
+Silver,99,20,50
+Gold,249,100,500
