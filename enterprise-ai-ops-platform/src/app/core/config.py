@@ -14,6 +14,8 @@ class Settings(BaseSettings):
     mock_public_url: str
     app_public_url: str
     upload_dir: str
-
+    llm_api_key: str = ""
+    llm_base_url: str = "https://generativelanguage.googleapis.com/v1beta/openai/"
+    llm_model: str = "gemini-3.5-flash-lite"
 
 settings = Settings()
