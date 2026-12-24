@@ -1,0 +1,11 @@
+x-logs: &logs
+  restart: unless-stopped
+  logging:
+    driver: awslogs
+    options:
+      awslogs-region: ap-south-1
+      awslogs-group: ai-ops-platform
+      awslogs-create-group: "true"
+services:
+  api: *logs
+  worker: *logs

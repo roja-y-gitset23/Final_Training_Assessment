@@ -1,26 +1,22 @@
 import httpx
 from fastapi import FastAPI, Response
+from fastapi.responses import FileResponse
 from pymongo import AsyncMongoClient
 from redis.asyncio import Redis
 from sqlalchemy import text
-
-from app.api import auth, connectors, documents, rag, records
-from app.core.config import settings
-from app.db.session import engine
-
-from fastapi.responses import FileResponse
+from starlette.concurrency import run_in_threadpool
 
 from app.api import agents, auth, connectors, documents, rag, records
-
+from app.core.config import settings
+from app.core.request_logging import log_requests
+from app.db.session import engine
+from app.rag import llm
 
 app = FastAPI(title="Enterprise AI Ops Platform")
+app.middleware("http")(log_requests)
 
-app.include_router(auth.router)
-app.include_router(records.router)
-app.include_router(connectors.router)
-app.include_router(documents.router)
-app.include_router(rag.router)
-app.include_router(agents.router)
+for module in (auth, records, connectors, documents, rag, agents):
+    app.include_router(module.router)
 
 
 @app.get("/ui")
@@ -59,4 +55,10 @@ async def health(response: Response):
         except Exception:
             status[name] = "down"
             response.status_code = 503
+    try:  # an LLM outage is reported but does not fail the whole service
+        client = llm.client().with_options(timeout=5, max_retries=0)
+        await run_in_threadpool(client.models.list)
+        status["llm"] = "ok"
+    except Exception:
+        status["llm"] = "down"
     return status
