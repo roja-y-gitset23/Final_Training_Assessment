@@ -1,0 +1,89 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>AI Ops Console</title>
+<style>
+  body { font-family: sans-serif; max-width: 700px; margin: 2rem auto; }
+  textarea { width: 100%; height: 6rem; }
+  .card { border: 1px solid #aaa; padding: 1rem; margin: 1rem 0; }
+</style>
+<h2>Login</h2>
+<input id="email" value="admin@acme.com">
+<input id="password" type="password">
+<button onclick="login()">Login</button>
+<h2>Ask</h2>
+<input id="question" size="50"> <button onclick="ask()">Ask</button>
+<p id="answer"></p>
+<h2>Upload document</h2>
+<input id="doc" type="file"> <button onclick="upload('doc', '/documents/ingest')">Upload</button>
+<h2>Run outreach</h2>
+<input id="csv" type="file" accept=".csv"> <button onclick="upload('csv', '/agents/run')">Run</button>
+<p id="message"></p>
+<h2>Pending approvals</h2>
+<div id="list"></div>
+<script>
+let token = "", shown = "";
+const $ = (id) => document.getElementById(id);
+
+async function api(path, options = {}) {
+  options.headers = { ...options.headers, Authorization: "Bearer " + token };
+  const response = await fetch(path, options);
+  const data = await response.json();
+  if (!response.ok) { $("message").textContent = data.detail; throw new Error(path); }
+  return data;
+}
+const json = (body) => ({
+  method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body),
+});
+
+async function login() {
+  const body = new URLSearchParams({ username: $("email").value, password: $("password").value });
+  token = (await api("/auth/token", { method: "POST", body })).access_token;
+  $("message").textContent = "Logged in";
+  load();
+}
+async function ask() {
+  $("answer").textContent = "Thinking...";
+  try {
+    $("answer").textContent = (await api("/agents/route", json({ message: $("question").value }))).answer;
+  } catch (error) {
+    $("answer").textContent = "Blocked or failed: " + $("message").textContent;
+  }
+}
+async function upload(id, path) {
+  const body = new FormData();
+  body.append("file", $(id).files[0]);
+  $("message").textContent = "Working...";
+  $("message").textContent = JSON.stringify(await api(path, { method: "POST", body }));
+  load();
+}
+async function load() {
+  if (!token) return;
+  const items = await api("/agents/approvals");
+  const snapshot = JSON.stringify(items);
+  if (snapshot === shown) return;  // keeps edits while polling
+  shown = snapshot;
+  $("list").replaceChildren(...items.map(card));
+}
+function card(item) {
+  const div = document.createElement("div");
+  div.className = "card";
+  const title = document.createElement("p");
+  const p = item.payload;
+  title.textContent = `${item.type} ${item.status}: ${p.to || p.company} - ${p.subject || p.note}`;
+  const text = document.createElement("textarea");
+  text.value = p.body || "";
+  text.hidden = item.type !== "SEND";
+  div.append(title, text);
+  for (const verb of ["approve", "reject"]) {
+    const button = document.createElement("button");
+    button.textContent = verb;
+    button.onclick = async () => {
+      await api(`/agents/approvals/${item.id}/${verb}`, json({ body: text.value || null }));
+      load();
+    };
+    div.append(button);
+  }
+  return div;
+}
+setInterval(load, 5000);
+</script>
