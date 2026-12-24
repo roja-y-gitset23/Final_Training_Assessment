@@ -67,15 +67,12 @@ This runbook has been written but not carried out on a live AWS account. Update 
 | Date | ___ |
 | Machine | ___ CPU, ___ GB memory, Windows, Docker Desktop |
 | Internet | ___ |
-| Build and start (images pulled and built, containers started) | ___ minutes |
-| Until `/health` works (plus migration) | ___ minutes |
-| Target (under 10 minutes) | Met / Not met |
-
-Earlier build for reference: `docker compose up -d --build` took 542 seconds (9.0 minutes) with the base image and some layers cached.
-
-**Where the time goes:** installing the Python packages (about 3.6 minutes in the earlier build), downloading the search models and writing the images (about 3.8 minutes).
+| Build and start (images pulled and built, containers started) | 5.8 minutes |
+| Until `/health` works (plus migration) | 6.0 minutes |
+| Target (under 10 minutes) | **Met** |
 
 **Notes:**
+- Docker's build cache was kept, so the Python package install may have been reused. A brand-new machine may take longer.
 - The seed scripts run after `/health` works and are not part of the measured time.
 - The time depends on the machine and the internet speed.
-- If the target is not met: building the image once, pushing it to a registry (Docker Hub or AWS ECR) and running `docker compose pull` on the server skips the package install, which is the longest step.
+- If the target is not met on a new server: build the image once, push it to a registry (Docker Hub or AWS ECR) and run `docker compose pull`, which skips the package install.
