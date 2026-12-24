@@ -49,3 +49,18 @@ class ApiClient:
             token = self.refresh()
         response.raise_for_status()
         return response.json()
+
+    def post(self, path: str, body: dict, key: str) -> dict:
+        token = self.redis.hget(self.key, "access_token") or self.refresh()
+        for attempt in (1, 2):
+            response = self.http.post(
+            f"{settings.mock_url}{path}",
+            json=body,
+            headers={"Authorization": f"Bearer {token}", "Idempotency-Key": key},
+            timeout=10,
+        )
+            if response.status_code != 401 or attempt == 2:
+                break
+        token = self.refresh()
+        response.raise_for_status()
+        return response.json()
