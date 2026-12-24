@@ -8,6 +8,10 @@ from app.api import auth, connectors, documents, rag, records
 from app.core.config import settings
 from app.db.session import engine
 
+from fastapi.responses import FileResponse
+
+from app.api import agents, auth, connectors, documents, rag, records
+
 
 app = FastAPI(title="Enterprise AI Ops Platform")
 
@@ -16,6 +20,12 @@ app.include_router(records.router)
 app.include_router(connectors.router)
 app.include_router(documents.router)
 app.include_router(rag.router)
+app.include_router(agents.router)
+
+
+@app.get("/ui")
+def ui():
+    return FileResponse("ui/index.html")
 
 
 async def check_db():
