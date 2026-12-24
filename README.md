@@ -100,7 +100,7 @@ The dataset is small (20 questions, 4 short documents), so the differences amoun
 | 5 demo scenarios tested 10 times | Done | Day 5 |
 | Client documents (discovery, data audit, architecture, 5 proposals, risks) | Done | Day 5 |
 | AWS runbook | Written, **not yet run on a live account** | Day 5 |
-| 30-minute presentation and backup video | Outline written, slides and video separate | Day 5 |
+
 
 ## Quick start (Windows PowerShell)
 
