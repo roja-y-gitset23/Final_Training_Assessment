@@ -55,3 +55,14 @@ def tickets(cursor: int = 0, authorization: str = Header("")):
 def files(authorization: str = Header("")):
     check(authorization)
     return {"items": FILES}
+
+
+sent: dict[str, dict] = {}
+
+
+@app.post("/crm/activities")
+@app.post("/email/send")
+def write(body: dict, authorization: str = Header(""), idempotency_key: str = Header()):
+    check(authorization)
+    sent.setdefault(idempotency_key, body)  # the same key is stored only once
+    return {"ok": True}
